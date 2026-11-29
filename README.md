@@ -129,7 +129,7 @@ blocks the deploy itself.
 
 - `npm run build && npm start`, or deploy to Vercel (Git-connected —
   pushing to `main` deploys automatically). `vercel.json` declares one
-  cron job (rate-limit table pruning, every 6h); no other config needed.
+  cron job (rate-limit table pruning, daily at 03:00 UTC: the Hobby plan allows only daily crons); no other config needed.
 - Set the environment variables above in the deployment platform's
   dashboard, not from a committed file.
 - The admin role cannot be self-assigned via `/register`. Make the first
