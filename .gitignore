@@ -49,3 +49,4 @@ skills-lock.json
 
 # local admin login details
 .admin-credentials
+.import.env
