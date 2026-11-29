@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/dal";
+import { can } from "@/lib/auth/permissions";
 import { listPdfsForBranchSemester } from "@/lib/data/pdfs";
 import { PdfSidebar } from "@/components/dashboard/pdf-sidebar";
 import { BRANCHES, SEMESTERS } from "@/lib/constants";
@@ -23,9 +24,9 @@ export default async function BranchSemesterLayout({
   const pdfs = await listPdfsForBranchSemester(branch, semester);
 
   return (
-    <div className="flex min-h-[calc(100svh-56px)] flex-col md:flex-row">
-      <PdfSidebar pdfs={pdfs} branch={branch} semester={semester} isAdmin={user.role === "admin"} />
-      <div className="flex flex-1 flex-col overflow-hidden">{children}</div>
+    <div className="md:grid md:grid-cols-[300px_1fr]">
+      <PdfSidebar pdfs={pdfs} branch={branch} semester={semester} canUpload={can(user, "notes.upload")} />
+      <div className="flex min-w-0 flex-col">{children}</div>
     </div>
   );
 }

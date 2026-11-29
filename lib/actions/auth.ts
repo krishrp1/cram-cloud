@@ -28,13 +28,15 @@ export async function registerAction(_prevState: ActionState, formData: FormData
     password: formData.get("password"),
     semester: formData.get("semester"),
   });
+  // Typed values (never the password) go back with an error so the form keeps them.
+  const fields = { email: String(formData.get("email") ?? ""), semester: String(formData.get("semester") ?? "") };
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { status: "error", message: parsed.error.issues[0]?.message ?? "Invalid input", fields };
   }
   const { email, password, semester } = parsed.data;
 
   if (await db.user.findUnique({ where: { email } })) {
-    return { status: "error", message: "Email already registered" };
+    return { status: "error", message: "That email already has an account. Sign in instead.", fields };
   }
 
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
@@ -45,7 +47,7 @@ export async function registerAction(_prevState: ActionState, formData: FormData
     await db.user.create({ data: { email, passwordHash, role: "student", semester } });
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      return { status: "error", message: "Email already registered" };
+      return { status: "error", message: "That email already has an account. Sign in instead.", fields };
     }
     throw err;
   }
@@ -63,8 +65,9 @@ export async function loginAction(_prevState: ActionState, formData: FormData): 
     email: formData.get("email"),
     password: formData.get("password"),
   });
+  const fields = { email: String(formData.get("email") ?? "") };
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0]?.message ?? "Email and password required" };
+    return { status: "error", message: parsed.error.issues[0]?.message ?? "Enter your email and password", fields };
   }
   const { email, password } = parsed.data;
 
@@ -73,7 +76,7 @@ export async function loginAction(_prevState: ActionState, formData: FormData): 
   // fixed dummy hash — see DUMMY_HASH comment above.
   const passwordOk = await bcrypt.compare(password, user ? user.passwordHash : DUMMY_HASH);
   if (!user || !passwordOk) {
-    return { status: "error", message: "Invalid credentials" };
+    return { status: "error", message: "That email and password don't match. Check them and try again.", fields };
   }
 
   await createSession(user.id);

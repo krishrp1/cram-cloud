@@ -3,6 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/prisma";
 import { getSessionPayload } from "@/lib/session";
+import { can, type Permission } from "@/lib/auth/permissions";
 import type { User } from "@/generated/prisma/client";
 
 // Memoized per request — several Server Components on the same page can
@@ -24,12 +25,15 @@ export async function requireUser(): Promise<User> {
   return user;
 }
 
-export async function requireAdmin(): Promise<User> {
+// Every role-gated page and action calls this with the permission it needs;
+// what each role holds is defined once, in lib/auth/permissions.ts.
+export async function requirePermission(permission: Permission): Promise<User> {
   const user = await requireUser();
-  if (user.role !== "admin") redirect("/dashboard");
+  if (!can(user, permission)) redirect("/dashboard");
   return user;
 }
 
+// Forum threads belong to a semester; moderators can read every semester.
 export function canAccessSemester(user: User, semester: string): boolean {
-  return user.role === "admin" || user.semester === semester;
+  return can(user, "content.moderate") || user.semester === semester;
 }

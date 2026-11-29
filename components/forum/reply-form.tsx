@@ -26,7 +26,7 @@ export function ReplyForm({ threadId }: { threadId: number }) {
       <label htmlFor="reply-text" className="sr-only">
         Write a reply
       </label>
-      <Textarea id="reply-text" name="content" placeholder="Write a reply..." rows={3} required maxLength={10000} />
+      <Textarea id="reply-text" name="content" placeholder="Write a reply…" rows={3} required maxLength={10000} />
       <Button
         type="submit"
         disabled={pending}

@@ -16,10 +16,10 @@ function Pagination({ tab, param, pages, currentPage }: { tab: string; param: st
       {currentPage > 1 && (
         <Link
           href={`/admin?tab=${tab}&${param}=${currentPage - 1}`}
-          className="hover:bg-accent inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm transition-colors"
+          className="hover:bg-accent inline-flex min-h-10 items-center gap-1 rounded-lg border px-3 text-sm transition-colors"
         >
           <ChevronLeft className="size-4" aria-hidden />
-          Prev
+          Previous
         </Link>
       )}
       <span className="text-muted-foreground text-sm">
@@ -28,7 +28,7 @@ function Pagination({ tab, param, pages, currentPage }: { tab: string; param: st
       {currentPage < pages && (
         <Link
           href={`/admin?tab=${tab}&${param}=${currentPage + 1}`}
-          className="hover:bg-accent inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm transition-colors"
+          className="hover:bg-accent inline-flex min-h-10 items-center gap-1 rounded-lg border px-3 text-sm transition-colors"
         >
           Next
           <ChevronRight className="size-4" aria-hidden />
@@ -54,28 +54,28 @@ export function AdminTabs({
       <TabsList>
         <TabsTrigger value="upload">
           <Upload className="size-4" aria-hidden />
-          Upload PDF
+          Upload note
         </TabsTrigger>
         <TabsTrigger value="pdfs">
           <FolderOpen className="size-4" aria-hidden />
-          Manage PDFs
+          Notes
         </TabsTrigger>
         <TabsTrigger value="users">
           <Users className="size-4" aria-hidden />
-          Manage Users
+          Users
         </TabsTrigger>
       </TabsList>
 
       <TabsContent value="upload" className="mt-4">
         <div className="bg-card ring-foreground/10 rounded-xl p-5 ring-1">
-          <h2 className="mb-4 text-base font-semibold">Upload New PDF</h2>
+          <h2 className="mb-4 text-base font-semibold">Upload a note</h2>
           <UploadForm />
         </div>
       </TabsContent>
 
       <TabsContent value="pdfs" className="mt-4">
         <div className="bg-card ring-foreground/10 rounded-xl p-5 ring-1">
-          <h2 className="mb-4 text-base font-semibold">All PDFs ({pdfResult.total})</h2>
+          <h2 className="mb-4 text-base font-semibold">Notes ({pdfResult.total})</h2>
           <PdfTable pdfs={pdfResult.pdfs} />
           <Pagination tab="pdfs" param="pdfsPage" pages={pdfResult.pages} currentPage={pdfResult.currentPage} />
         </div>
@@ -83,7 +83,7 @@ export function AdminTabs({
 
       <TabsContent value="users" className="mt-4">
         <div className="bg-card ring-foreground/10 rounded-xl p-5 ring-1">
-          <h2 className="mb-4 text-base font-semibold">All Users ({userResult.total})</h2>
+          <h2 className="mb-4 text-base font-semibold">Users ({userResult.total})</h2>
           <UserTable users={userResult.users} currentUserId={currentUserId} />
           <Pagination tab="users" param="usersPage" pages={userResult.pages} currentPage={userResult.currentPage} />
         </div>

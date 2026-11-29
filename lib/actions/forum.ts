@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser, canAccessSemester } from "@/lib/auth/dal";
+import { canModify } from "@/lib/auth/permissions";
 import { db } from "@/lib/prisma";
 import { parseId } from "@/lib/parseId";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -47,7 +48,7 @@ export async function deleteThreadAction(rawId: string): Promise<ActionState> {
 
   const thread = await getAuthorizedThread(rawId, user);
   if (!thread) return { status: "error", message: "Not found" };
-  if (thread.userId !== user.id && user.role !== "admin") {
+  if (!canModify(user, thread.userId)) {
     return { status: "error", message: "Not allowed" };
   }
 
@@ -112,7 +113,7 @@ export async function deleteReplyAction(rawId: string): Promise<ActionState> {
   if (id === null) return { status: "error", message: "Not found" };
   const existing = await db.forumReply.findUnique({ where: { id } });
   if (!existing) return { status: "error", message: "Not found" };
-  if (existing.userId !== user.id && user.role !== "admin") {
+  if (!canModify(user, existing.userId)) {
     return { status: "error", message: "Not allowed" };
   }
 

@@ -36,7 +36,7 @@ describe("loginAction timing-safety", () => {
 
     const result = await loginAction({ status: "idle" }, formData("a.cs24@bmsce.ac.in", "wrongpassword"));
 
-    expect(result).toEqual({ status: "error", message: "Invalid credentials" });
+    expect(result).toEqual({ status: "error", message: "That email and password don't match. Check them and try again.", fields: { email: "a.cs24@bmsce.ac.in" } });
     expect(spy).toHaveBeenCalledWith("wrongpassword", "$2b$12$realhashvalue");
   });
 
@@ -46,7 +46,8 @@ describe("loginAction timing-safety", () => {
 
     const result = await loginAction({ status: "idle" }, formData("nobody.cs24@bmsce.ac.in", "anypassword"));
 
-    expect(result).toEqual({ status: "error", message: "Invalid credentials" });
+    // the same message as a wrong password, so the reply never reveals which emails exist
+    expect(result).toEqual({ status: "error", message: "That email and password don't match. Check them and try again.", fields: { email: "nobody.cs24@bmsce.ac.in" } });
     // Same dummy hash every time a user doesn't exist — this is what keeps
     // a nonexistent-email login costing the same bcrypt work as a
     // wrong-password one, closing the response-timing enumeration gap

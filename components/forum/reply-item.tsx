@@ -10,17 +10,17 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useConfirmDelete } from "@/components/ui/confirm-delete-button";
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
 export function ReplyItem({
   reply,
-  currentUserId,
-  isAdmin,
+  isOwner,
+  canDelete,
 }: {
   reply: ReplyItemType;
-  currentUserId: number;
-  isAdmin: boolean;
+  isOwner: boolean;
+  canDelete: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [deletePending, runDelete] = useConfirmDelete(
@@ -29,9 +29,6 @@ export function ReplyItem({
   );
   const editAction = editReplyAction.bind(null, String(reply.id));
   const [state, formAction, editPending] = useActionState(editAction, IDLE_STATE);
-
-  const isOwner = reply.userId === currentUserId;
-  const canDelete = isOwner || isAdmin;
 
   // "Adjusting state during render" rather than in an effect (see
   // https://react.dev/learn/you-might-not-need-an-effect) — closes the edit

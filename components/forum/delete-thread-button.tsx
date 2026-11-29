@@ -10,7 +10,7 @@ export function DeleteThreadButton({ threadId }: { threadId: number }) {
       pendingText="Deleting…"
       action={() => deleteThreadAction(String(threadId))}
     >
-      Delete Thread
+      Delete thread
     </ConfirmDeleteButton>
   );
 }

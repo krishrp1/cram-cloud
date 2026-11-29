@@ -73,7 +73,7 @@
     --muted-foreground: #57534e;
     --accent: #fef3c7;
     --accent-foreground: #78350f;
-    --destructive: #dc2626;
+    --destructive: #b91c1c; /* about 5.6:1 on its own 10% tint over the paper (was #dc2626, under 4.5:1) */
     --border: #e7e1d3;
     --input: #e7e1d3;
     --ring: color-mix(in oklch, #6b655f 50%, transparent);
@@ -112,7 +112,7 @@
     --muted-foreground: #b8afa3;
     --accent: #3a2a12;
     --accent-foreground: #fcd34d;
-    --destructive: #ef4444;
+    --destructive: #fca5a5;
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --ring: color-mix(in oklch, #d8cfc3 50%, transparent);
@@ -149,4 +149,16 @@
       transition: none;
       }
   }
+}
+
+/* The landing headline's highlighter stroke draws once, left to right. */
+@media (prefers-reduced-motion: no-preference) {
+  .highlighter {
+    transform-origin: left center;
+    animation: highlighter-draw 0.7s 0.25s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+@keyframes highlighter-draw {
+  from { transform: scaleX(0) skewX(-6deg); }
+  to { transform: scaleX(1) skewX(-6deg); }
 }

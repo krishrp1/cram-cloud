@@ -7,7 +7,7 @@ import { NewThreadToggle } from "@/components/forum/new-thread-toggle";
 export const metadata = { title: "Forum — Cram Cloud" };
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
 export default async function ForumPage({
@@ -22,31 +22,29 @@ export default async function ForumPage({
   const { threads, pages, currentPage: safePage } = await listThreadsForUser(user, currentPage, 10);
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <NewThreadToggle>
         <div>
-          <h1 className="font-heading flex items-center gap-2 text-2xl font-bold">
-            <MessageCircle className="text-cta size-6" aria-hidden />
-            Community Forum
-          </h1>
-          <p className="text-muted-foreground text-sm">{user.semester} discussions</p>
+          <h1 className="font-heading text-3xl font-semibold">{user.semester} forum</h1>
+          <p className="text-muted-foreground mt-1">Questions and tips from your batch.</p>
         </div>
-        <NewThreadToggle />
-      </div>
+      </NewThreadToggle>
 
       {threads.length === 0 ? (
-        <div className="text-muted-foreground rounded-xl border p-8 text-center text-sm">
-          No threads yet. Start the conversation!
+        <div className="rounded-xl border border-dashed p-8 text-center">
+          <MessageCircle className="text-muted-foreground mx-auto mb-2 size-6" aria-hidden />
+          <p className="font-medium">No threads in {user.semester} yet</p>
+          <p className="text-muted-foreground mt-1 text-sm">Ask about an exam, a lab or a hard topic. Your batch will see it here.</p>
         </div>
       ) : (
-        <ul role="list" className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-3">
           {threads.map((t) => (
-            <li key={t.id} role="listitem">
+            <li key={t.id}>
               <Link
                 href={`/forum/${t.id}`}
                 className="bg-card ring-foreground/10 hover:ring-cta/40 block rounded-xl p-4 ring-1 transition-all hover:-translate-y-px hover:shadow-sm"
               >
-                <h3 className="mb-2 text-base font-semibold">{t.title}</h3>
+                <h2 className="mb-1 text-base font-semibold break-words">{t.title}</h2>
                 <p className="text-muted-foreground mb-3 line-clamp-2 text-sm">{t.content}</p>
                 <div className="text-muted-foreground flex flex-wrap items-center gap-4 text-xs">
                   <span className="inline-flex items-center gap-1">
@@ -55,7 +53,7 @@ export default async function ForumPage({
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <MessageSquare className="size-3.5" aria-hidden />
-                    {t.replyCount} replies
+                    {t.replyCount} {t.replyCount === 1 ? "reply" : "replies"}
                   </span>
                   <span>{formatDate(t.createdAt)}</span>
                 </div>

@@ -7,10 +7,12 @@ deployment.
 ## Features
 
 - Email/password authentication (JWT in an httpOnly cookie, verified server-side, never exposed to client JS)
-- Role-based access control (student / admin)
+- Role-based access control (student / admin) from one permission table, `lib/auth/permissions.ts`
 - Semester-scoped PDF notes repository, with per-note comments
+- Moderation: authors delete their own comments, threads and replies; admins can remove anyone's
 - Community discussion forum (threads + replies)
-- Admin panel (upload/delete notes, manage users), with an audit log of admin actions
+- Admin panel (upload/delete notes, promote/demote and delete users), with an audit log of admin actions
+- A public landing page at `/` for signed-out visitors
 
 ## Tech Stack
 
@@ -24,12 +26,49 @@ Data access follows one pattern throughout: reads are plain async functions
 in `lib/data/*.ts` called directly from Server Components; writes are
 Server Actions in `lib/actions/*.ts`. Route Handlers are the exception,
 used only where a Server Action doesn't fit: `app/api/pdf/[id]/file/route.ts`
-streams PDF bytes back from Supabase Storage, and
+checks the session and redirects to a 60-second signed Supabase Storage URL, and
 `app/api/cron/prune-rate-limits/route.ts` is a Vercel Cron target —
 everything else is Server Components and Server Actions. `lib/auth/dal.ts`
 is the real authorization boundary (re-reads the user from the DB on every
 request); `proxy.ts` (Next 16's rename of `middleware.ts`) only does an
 optimistic redirect to avoid a flash of protected content.
+
+## Roles and permissions
+
+`lib/auth/permissions.ts` is the only place that says what a role may do.
+Server code calls `requirePermission(...)` (pages and actions) or
+`canModify(user, ownerId)` (author-or-moderator checks); client components
+use the same functions only to decide what to show, and every action
+re-checks on the server.
+
+| Permission | student | admin |
+|---|---|---|
+| Read notes, post comments, threads and replies | yes | yes |
+| Delete own comments, threads, replies; edit own replies | yes | yes |
+| `content.moderate`: delete anyone's posts, read every semester's forum | | yes |
+| `notes.upload`, `notes.delete` | | yes |
+| `users.manage`: change roles, delete accounts | | yes |
+| `admin.access`: open `/admin` | | yes |
+
+Admins can't change their own role or delete themselves, so there is
+always at least one admin. Deleting a user removes their comments, threads
+and replies in one transaction; an account that uploaded notes is kept
+until those notes are deleted. Deleting a note removes its comments, then
+the stored file.
+
+## PDF uploads
+
+Uploads go from the browser straight to Supabase Storage, never through a
+Vercel function (whose request body is capped at 4.5 MB):
+
+1. `startPdfUploadAction` checks the admin and the note's details, then
+   returns a one-off signed upload URL for a new, unique key.
+2. The browser `PUT`s the file to that URL, with a progress bar.
+3. `finishPdfUploadAction` reads the stored object's first bytes and size,
+   deletes it if it isn't a PDF of 50 MB or less, and records the note.
+
+The bucket enforces the same limits itself (private, `application/pdf`
+only, 50 MB); see the `harden_migrations_table_and_pdf_bucket` migration.
 
 ## Local setup
 
@@ -93,8 +132,9 @@ blocks the deploy itself.
   cron job (rate-limit table pruning, every 6h); no other config needed.
 - Set the environment variables above in the deployment platform's
   dashboard, not from a committed file.
-- The admin role cannot be self-assigned via `/register`; promote a user
-  to admin directly in the database.
+- The admin role cannot be self-assigned via `/register`. Make the first
+  admin in the database (`UPDATE users SET role = 'admin' WHERE email = ...`);
+  after that, admins promote others from the admin panel.
 
 ## Database migrations
 

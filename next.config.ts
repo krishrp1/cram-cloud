@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// Only the file-serving route redirects cross-origin (to a signed Supabase
-// Storage URL, loaded in an <iframe>) — every other request stays same-origin.
-const supabaseHost = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).host : "";
+// Supabase Storage is the only other origin: the PDF viewer's <iframe>
+// loads a signed URL from it, and admins upload straight to it.
+const supabaseOrigin = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).origin : "";
 const isDev = process.env.NODE_ENV === "development";
 
 // Nonce-based script-src (Next's stricter option) forces every page into
@@ -19,8 +19,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  "connect-src 'self'",
-  `frame-src 'self'${supabaseHost ? ` https://${supabaseHost}` : ""}`,
+  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
+  `frame-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
   "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -28,15 +28,6 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  experimental: {
-    serverActions: {
-      // Server Actions default to a 1MB request body cap — matches the
-      // original API's MAX_CONTENT_LENGTH (50MB) for PDF uploads via
-      // uploadPdfAction. A little headroom over 50MB for multipart
-      // boundary/field overhead per Next's own sizing guidance.
-      bodySizeLimit: "52mb",
-    },
-  },
   // The Express backend this replaced set these via middleware — carrying
   // them forward, since Next.js doesn't set any of them by default.
   async headers() {
