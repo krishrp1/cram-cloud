@@ -10,7 +10,10 @@
     "test": "vitest run",
     "postinstall": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:deploy": "prisma migrate deploy"
+    "prisma:deploy": "prisma migrate deploy",
+    "dev-view:generate": "node scripts/dev-view/generate.mjs",
+    "dev-view:check": "node scripts/dev-view/check.mjs",
+    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

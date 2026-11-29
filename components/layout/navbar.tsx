@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 import { can, type Role } from "@/lib/auth/permissions";
+import { DevViewButton } from "@/dev-view/header-button";
 
 type NavUser = {
   email: string;
@@ -59,6 +60,7 @@ export function Navbar({ user }: { user: NavUser }) {
               {user.role}
             </span>
           )}
+          <DevViewButton />
           <ThemeToggle />
           <form action={logoutAction}>
             <Button type="submit" variant="ghost" size="icon" aria-label="Log out" title="Log out">

@@ -1,0 +1,1567 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": "Cram Cloud",
+ "commit": "5333683",
+ "generatedAt": "2026-11-29",
+ "dependencies": [
+  {
+   "name": "@base-ui/react",
+   "declared": "^1.6.0",
+   "version": "1.6.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@prisma/adapter-pg",
+   "declared": "^7.9.0",
+   "version": "7.9.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@prisma/client",
+   "declared": "^7.9.0",
+   "version": "7.9.0",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "@supabase/supabase-js",
+   "declared": "^2.110.8",
+   "version": "2.110.8",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "bcryptjs",
+   "declared": "^3.0.3",
+   "version": "3.0.3",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "class-variance-authority",
+   "declared": "^0.7.1",
+   "version": "0.7.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "clsx",
+   "declared": "^2.1.1",
+   "version": "2.1.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "dotenv",
+   "declared": "^17.4.2",
+   "version": "17.4.2",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "jose",
+   "declared": "^6.2.4",
+   "version": "6.2.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "lucide-react",
+   "declared": "^1.26.0",
+   "version": "1.26.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next",
+   "declared": "16.2.11",
+   "version": "16.2.11",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next-themes",
+   "declared": "^0.4.6",
+   "version": "0.4.6",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "pg",
+   "declared": "^8.22.0",
+   "version": "8.22.0",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "prisma",
+   "declared": "^7.9.0",
+   "version": "7.9.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react",
+   "declared": "19.2.4",
+   "version": "19.2.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react-dom",
+   "declared": "19.2.4",
+   "version": "19.2.4",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "server-only",
+   "declared": "^0.0.1",
+   "version": "0.0.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "shadcn",
+   "declared": "^4.15.0",
+   "version": "4.15.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tailwind-merge",
+   "declared": "^3.6.0",
+   "version": "3.6.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tw-animate-css",
+   "declared": "^1.4.0",
+   "version": "1.4.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "zod",
+   "declared": "^4.4.3",
+   "version": "4.4.3",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@tailwindcss/postcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "@types/node",
+   "declared": "^20",
+   "version": "20.19.43",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/pg",
+   "declared": "^8.20.0",
+   "version": "8.20.0",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react",
+   "declared": "^19",
+   "version": "19.2.17",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react-dom",
+   "declared": "^19",
+   "version": "19.2.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "eslint",
+   "declared": "^9",
+   "version": "9.39.5",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "eslint-config-next",
+   "declared": "16.2.11",
+   "version": "16.2.11",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "tailwindcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "typescript",
+   "declared": "^5",
+   "version": "5.9.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "vitest",
+   "declared": "^4.1.10",
+   "version": "4.1.10",
+   "dev": true,
+   "imported": true
+  }
+ ],
+ "pythonDependencies": [],
+ "routes": [
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/(app)/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/(auth)/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "loading",
+   "file": "app/(app)/loading.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "page",
+   "file": "app/page.tsx"
+  },
+  {
+   "path": "/admin",
+   "kind": "page",
+   "file": "app/(app)/admin/page.tsx"
+  },
+  {
+   "path": "/api/cron/prune-rate-limits",
+   "kind": "route",
+   "file": "app/api/cron/prune-rate-limits/route.ts",
+   "methods": [
+    "GET"
+   ]
+  },
+  {
+   "path": "/api/pdf/[id]/file",
+   "kind": "route",
+   "file": "app/api/pdf/[id]/file/route.ts",
+   "methods": [
+    "GET"
+   ]
+  },
+  {
+   "path": "/dashboard",
+   "kind": "page",
+   "file": "app/(app)/dashboard/page.tsx"
+  },
+  {
+   "path": "/dashboard/[branch]",
+   "kind": "page",
+   "file": "app/(app)/dashboard/[branch]/page.tsx"
+  },
+  {
+   "path": "/dashboard/[branch]/[semester]",
+   "kind": "layout",
+   "file": "app/(app)/dashboard/[branch]/[semester]/layout.tsx"
+  },
+  {
+   "path": "/dashboard/[branch]/[semester]",
+   "kind": "page",
+   "file": "app/(app)/dashboard/[branch]/[semester]/page.tsx"
+  },
+  {
+   "path": "/dashboard/[branch]/[semester]/[id]",
+   "kind": "page",
+   "file": "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx"
+  },
+  {
+   "path": "/forum",
+   "kind": "page",
+   "file": "app/(app)/forum/page.tsx"
+  },
+  {
+   "path": "/forum/[threadId]",
+   "kind": "page",
+   "file": "app/(app)/forum/[threadId]/page.tsx"
+  },
+  {
+   "path": "/login",
+   "kind": "page",
+   "file": "app/(auth)/login/page.tsx"
+  },
+  {
+   "path": "/register",
+   "kind": "page",
+   "file": "app/(auth)/register/page.tsx"
+  }
+ ],
+ "serverActions": [
+  {
+   "name": "registerAction",
+   "file": "lib/actions/auth.ts"
+  },
+  {
+   "name": "loginAction",
+   "file": "lib/actions/auth.ts"
+  },
+  {
+   "name": "logoutAction",
+   "file": "lib/actions/auth.ts"
+  },
+  {
+   "name": "postCommentAction",
+   "file": "lib/actions/comments.ts"
+  },
+  {
+   "name": "deleteCommentAction",
+   "file": "lib/actions/comments.ts"
+  },
+  {
+   "name": "createThreadAction",
+   "file": "lib/actions/forum.ts"
+  },
+  {
+   "name": "deleteThreadAction",
+   "file": "lib/actions/forum.ts"
+  },
+  {
+   "name": "postReplyAction",
+   "file": "lib/actions/forum.ts"
+  },
+  {
+   "name": "editReplyAction",
+   "file": "lib/actions/forum.ts"
+  },
+  {
+   "name": "deleteReplyAction",
+   "file": "lib/actions/forum.ts"
+  },
+  {
+   "name": "startPdfUploadAction",
+   "file": "lib/actions/pdf.ts"
+  },
+  {
+   "name": "finishPdfUploadAction",
+   "file": "lib/actions/pdf.ts"
+  },
+  {
+   "name": "deletePdfAction",
+   "file": "lib/actions/pdf.ts"
+  },
+  {
+   "name": "deleteUserAction",
+   "file": "lib/actions/users.ts"
+  },
+  {
+   "name": "setUserRoleAction",
+   "file": "lib/actions/users.ts"
+  }
+ ],
+ "httpRoutes": [],
+ "importGraph": {
+  "nodes": [
+   "app/(app)/admin/page.tsx",
+   "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+   "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+   "app/(app)/dashboard/[branch]/[semester]/page.tsx",
+   "app/(app)/dashboard/[branch]/page.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/forum/[threadId]/page.tsx",
+   "app/(app)/forum/page.tsx",
+   "app/(app)/layout.tsx",
+   "app/(app)/loading.tsx",
+   "app/(auth)/layout.tsx",
+   "app/(auth)/login/page.tsx",
+   "app/(auth)/register/page.tsx",
+   "app/api/cron/prune-rate-limits/route.ts",
+   "app/api/pdf/[id]/file/route.ts",
+   "app/layout.tsx",
+   "app/page.tsx",
+   "components/admin/admin-tabs.tsx",
+   "components/admin/pdf-table.tsx",
+   "components/admin/upload-form.tsx",
+   "components/admin/user-table.tsx",
+   "components/auth/login-form.tsx",
+   "components/auth/register-form.tsx",
+   "components/dashboard/comment-section.tsx",
+   "components/dashboard/pdf-sidebar.tsx",
+   "components/forum/delete-thread-button.tsx",
+   "components/forum/new-thread-toggle.tsx",
+   "components/forum/reply-form.tsx",
+   "components/forum/reply-item.tsx",
+   "components/landing/landing.tsx",
+   "components/layout/logo.tsx",
+   "components/layout/navbar.tsx",
+   "components/layout/theme-toggle.tsx",
+   "components/theme-provider.tsx",
+   "components/ui/alert.tsx",
+   "components/ui/badge.tsx",
+   "components/ui/button.tsx",
+   "components/ui/card.tsx",
+   "components/ui/confirm-delete-button.tsx",
+   "components/ui/input.tsx",
+   "components/ui/label.tsx",
+   "components/ui/select.tsx",
+   "components/ui/table.tsx",
+   "components/ui/tabs.tsx",
+   "components/ui/textarea.tsx",
+   "lib/action-state.ts",
+   "lib/actions/auth.ts",
+   "lib/actions/comments.ts",
+   "lib/actions/forum.ts",
+   "lib/actions/pdf.ts",
+   "lib/actions/users.ts",
+   "lib/audit.ts",
+   "lib/auth/dal.ts",
+   "lib/auth/permissions.ts",
+   "lib/constants.ts",
+   "lib/data/comments.ts",
+   "lib/data/forum.ts",
+   "lib/data/pdfs.ts",
+   "lib/data/users.ts",
+   "lib/display-name.ts",
+   "lib/parseId.ts",
+   "lib/prisma.ts",
+   "lib/rate-limit.ts",
+   "lib/request-ip.ts",
+   "lib/session.ts",
+   "lib/storage.ts",
+   "lib/utils.ts",
+   "lib/validations/auth.ts",
+   "lib/validations/comment.ts",
+   "lib/validations/forum.ts",
+   "lib/validations/pdf.ts",
+   "next-env.d.ts",
+   "proxy.ts"
+  ],
+  "edges": [
+   [
+    "app/(app)/admin/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/admin/page.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "app/(app)/admin/page.tsx",
+    "lib/data/users.ts"
+   ],
+   [
+    "app/(app)/admin/page.tsx",
+    "components/admin/admin-tabs.tsx"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "lib/data/comments.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "lib/parseId.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "components/dashboard/comment-section.tsx"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+    "components/dashboard/pdf-sidebar.tsx"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/(app)/dashboard/[branch]/page.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/(app)/dashboard/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/dashboard/page.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "app/(app)/dashboard/page.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/(app)/dashboard/page.tsx",
+    "lib/display-name.ts"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "lib/data/forum.ts"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "components/forum/delete-thread-button.tsx"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "components/forum/reply-item.tsx"
+   ],
+   [
+    "app/(app)/forum/[threadId]/page.tsx",
+    "components/forum/reply-form.tsx"
+   ],
+   [
+    "app/(app)/forum/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/forum/page.tsx",
+    "lib/data/forum.ts"
+   ],
+   [
+    "app/(app)/forum/page.tsx",
+    "components/forum/new-thread-toggle.tsx"
+   ],
+   [
+    "app/(app)/layout.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(app)/layout.tsx",
+    "components/layout/navbar.tsx"
+   ],
+   [
+    "app/(auth)/layout.tsx",
+    "components/layout/theme-toggle.tsx"
+   ],
+   [
+    "app/(auth)/layout.tsx",
+    "components/layout/logo.tsx"
+   ],
+   [
+    "app/(auth)/login/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(auth)/login/page.tsx",
+    "components/auth/login-form.tsx"
+   ],
+   [
+    "app/(auth)/register/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/(auth)/register/page.tsx",
+    "components/auth/register-form.tsx"
+   ],
+   [
+    "app/api/cron/prune-rate-limits/route.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "app/api/pdf/[id]/file/route.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/api/pdf/[id]/file/route.ts",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "app/api/pdf/[id]/file/route.ts",
+    "lib/storage.ts"
+   ],
+   [
+    "app/layout.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "app/layout.tsx",
+    "components/theme-provider.tsx"
+   ],
+   [
+    "app/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/page.tsx",
+    "components/landing/landing.tsx"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "components/ui/tabs.tsx"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "components/admin/upload-form.tsx"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "components/admin/pdf-table.tsx"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "components/admin/user-table.tsx"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "components/admin/admin-tabs.tsx",
+    "lib/data/users.ts"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "lib/actions/pdf.ts"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "components/ui/badge.tsx"
+   ],
+   [
+    "components/admin/pdf-table.tsx",
+    "components/ui/confirm-delete-button.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "lib/actions/pdf.ts"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/admin/upload-form.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/admin/user-table.tsx",
+    "lib/actions/users.ts"
+   ],
+   [
+    "components/admin/user-table.tsx",
+    "lib/data/users.ts"
+   ],
+   [
+    "components/admin/user-table.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "components/admin/user-table.tsx",
+    "components/ui/badge.tsx"
+   ],
+   [
+    "components/admin/user-table.tsx",
+    "components/ui/confirm-delete-button.tsx"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "lib/actions/auth.ts"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/auth/login-form.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "lib/actions/auth.ts"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/auth/register-form.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "lib/actions/comments.ts"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "components/ui/confirm-delete-button.tsx"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "lib/data/comments.ts"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/dashboard/comment-section.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/dashboard/pdf-sidebar.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "components/dashboard/pdf-sidebar.tsx",
+    "lib/data/pdfs.ts"
+   ],
+   [
+    "components/dashboard/pdf-sidebar.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/dashboard/pdf-sidebar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/forum/delete-thread-button.tsx",
+    "lib/actions/forum.ts"
+   ],
+   [
+    "components/forum/delete-thread-button.tsx",
+    "components/ui/confirm-delete-button.tsx"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "lib/actions/forum.ts"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/forum/new-thread-toggle.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/forum/reply-form.tsx",
+    "lib/actions/forum.ts"
+   ],
+   [
+    "components/forum/reply-form.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/forum/reply-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/forum/reply-form.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/forum/reply-form.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "lib/actions/forum.ts"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "lib/data/forum.ts"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "components/ui/alert.tsx"
+   ],
+   [
+    "components/forum/reply-item.tsx",
+    "components/ui/confirm-delete-button.tsx"
+   ],
+   [
+    "components/landing/landing.tsx",
+    "components/layout/logo.tsx"
+   ],
+   [
+    "components/landing/landing.tsx",
+    "components/layout/theme-toggle.tsx"
+   ],
+   [
+    "components/landing/landing.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "lib/actions/auth.ts"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/layout/theme-toggle.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/layout/logo.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "components/layout/theme-toggle.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/ui/alert.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/badge.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/button.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/card.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/confirm-delete-button.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/ui/confirm-delete-button.tsx",
+    "lib/action-state.ts"
+   ],
+   [
+    "components/ui/input.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/label.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/select.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/table.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/tabs.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/textarea.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/session.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/request-ip.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/validations/auth.ts"
+   ],
+   [
+    "lib/actions/auth.ts",
+    "lib/action-state.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/validations/comment.ts"
+   ],
+   [
+    "lib/actions/comments.ts",
+    "lib/action-state.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/validations/forum.ts"
+   ],
+   [
+    "lib/actions/forum.ts",
+    "lib/action-state.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/storage.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/audit.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/validations/pdf.ts"
+   ],
+   [
+    "lib/actions/pdf.ts",
+    "lib/action-state.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/audit.ts"
+   ],
+   [
+    "lib/actions/users.ts",
+    "lib/action-state.ts"
+   ],
+   [
+    "lib/audit.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/auth/dal.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/auth/dal.ts",
+    "lib/session.ts"
+   ],
+   [
+    "lib/auth/dal.ts",
+    "lib/auth/permissions.ts"
+   ],
+   [
+    "lib/data/comments.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/forum.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/forum.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/data/forum.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/pdfs.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/pdfs.ts",
+    "lib/parseId.ts"
+   ],
+   [
+    "lib/data/users.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/rate-limit.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/validations/auth.ts",
+    "lib/constants.ts"
+   ],
+   [
+    "lib/validations/pdf.ts",
+    "lib/constants.ts"
+   ]
+  ]
+ },
+ "database": {
+  "source": "prisma/schema.prisma",
+  "models": [
+   {
+    "name": "User",
+    "table": "users",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "email",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "passwordHash",
+      "type": "String",
+      "attributes": "@map(\"password_hash\")"
+     },
+     {
+      "name": "role",
+      "type": "Role",
+      "attributes": "@default(student)"
+     },
+     {
+      "name": "semester",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     },
+     {
+      "name": "pdfs",
+      "type": "Pdf[]",
+      "attributes": ""
+     },
+     {
+      "name": "comments",
+      "type": "Comment[]",
+      "attributes": ""
+     },
+     {
+      "name": "threads",
+      "type": "ForumThread[]",
+      "attributes": ""
+     },
+     {
+      "name": "replies",
+      "type": "ForumReply[]",
+      "attributes": ""
+     }
+    ],
+    "indexes": []
+   },
+   {
+    "name": "Pdf",
+    "table": "pdfs",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "title",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "filename",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "branch",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "semester",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "uploadedBy",
+      "type": "Int",
+      "attributes": "@map(\"uploaded_by\")"
+     },
+     {
+      "name": "uploader",
+      "type": "User",
+      "attributes": "@relation(fields: [uploadedBy], references: [id])"
+     },
+     {
+      "name": "fileUrl",
+      "type": "String",
+      "attributes": "@map(\"file_url\")"
+     },
+     {
+      "name": "uploadDate",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"upload_date\")"
+     },
+     {
+      "name": "comments",
+      "type": "Comment[]",
+      "attributes": ""
+     }
+    ],
+    "indexes": [
+     "@@index([branch, semester])"
+    ]
+   },
+   {
+    "name": "Comment",
+    "table": "comments",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "pdfId",
+      "type": "Int",
+      "attributes": "@map(\"pdf_id\")"
+     },
+     {
+      "name": "pdf",
+      "type": "Pdf",
+      "attributes": "@relation(fields: [pdfId], references: [id])"
+     },
+     {
+      "name": "userId",
+      "type": "Int",
+      "attributes": "@map(\"user_id\")"
+     },
+     {
+      "name": "user",
+      "type": "User",
+      "attributes": "@relation(fields: [userId], references: [id])"
+     },
+     {
+      "name": "text",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @updatedAt @map(\"updated_at\")"
+     }
+    ],
+    "indexes": [
+     "@@index([pdfId])"
+    ]
+   },
+   {
+    "name": "ForumThread",
+    "table": "forum_threads",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "userId",
+      "type": "Int",
+      "attributes": "@map(\"user_id\")"
+     },
+     {
+      "name": "user",
+      "type": "User",
+      "attributes": "@relation(fields: [userId], references: [id])"
+     },
+     {
+      "name": "title",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "content",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "semester",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     },
+     {
+      "name": "replies",
+      "type": "ForumReply[]",
+      "attributes": ""
+     }
+    ],
+    "indexes": [
+     "@@index([semester])"
+    ]
+   },
+   {
+    "name": "ForumReply",
+    "table": "forum_replies",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "threadId",
+      "type": "Int",
+      "attributes": "@map(\"thread_id\")"
+     },
+     {
+      "name": "thread",
+      "type": "ForumThread",
+      "attributes": "@relation(fields: [threadId], references: [id], onDelete: Cascade)"
+     },
+     {
+      "name": "userId",
+      "type": "Int",
+      "attributes": "@map(\"user_id\")"
+     },
+     {
+      "name": "user",
+      "type": "User",
+      "attributes": "@relation(fields: [userId], references: [id])"
+     },
+     {
+      "name": "content",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     }
+    ],
+    "indexes": [
+     "@@index([threadId])"
+    ]
+   },
+   {
+    "name": "RateLimitHit",
+    "table": "rate_limit_hits",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "key",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     }
+    ],
+    "indexes": [
+     "@@index([key, createdAt])"
+    ]
+   },
+   {
+    "name": "AdminAction",
+    "table": "admin_actions",
+    "fields": [
+     {
+      "name": "id",
+      "type": "Int",
+      "attributes": "@id @default(autoincrement())"
+     },
+     {
+      "name": "adminId",
+      "type": "Int",
+      "attributes": "@map(\"admin_id\")"
+     },
+     {
+      "name": "adminEmail",
+      "type": "String",
+      "attributes": "@map(\"admin_email\")"
+     },
+     {
+      "name": "action",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "targetId",
+      "type": "Int?",
+      "attributes": "@map(\"target_id\")"
+     },
+     {
+      "name": "detail",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now()) @map(\"created_at\")"
+     }
+    ],
+    "indexes": [
+     "@@index([createdAt])"
+    ]
+   }
+  ],
+  "enums": [
+   {
+    "name": "Role",
+    "values": [
+     "student",
+     "admin"
+    ]
+   }
+  ],
+  "migrations": [
+   "20260725174807_init",
+   "20260726045656_add_session_invalidation",
+   "20260726125621_add_pdf_branch",
+   "20260729123015_add_rate_limit_hit",
+   "20260729190000_enable_rls_and_app_role_bypass",
+   "20260729200000_drop_session_invalidated_at",
+   "20260729210000_add_admin_action",
+   "20261129090000_harden_migrations_table_and_pdf_bucket"
+  ]
+ }
+}

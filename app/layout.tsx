@@ -3,6 +3,7 @@ import "./globals.css";
 import { Atkinson_Hyperlegible, Crimson_Pro } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
+import { DevViewMount } from "@/dev-view/mount";
 
 const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
+        <DevViewMount />
       </body>
     </html>
   );

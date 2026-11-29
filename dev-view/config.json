@@ -1,0 +1,23 @@
+{
+ "project": "Cram Cloud",
+ "srcDirs": [
+  "app",
+  "components",
+  "lib"
+ ],
+ "appDir": "app",
+ "prisma": "prisma/schema.prisma",
+ "accent": "#f59e0b",
+ "toggle": {
+  "side": "right",
+  "offset": 16,
+  "bottom": 16,
+  "mobileBottom": 16
+ },
+ "button": {
+  "bg": "#f59e0b",
+  "fg": "#1c1206",
+  "darkBg": "#f59e0b",
+  "darkFg": "#1c1206"
+ }
+}

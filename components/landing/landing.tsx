@@ -4,6 +4,7 @@ import { FileCheck2, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { BRANCHES, DEPARTMENT_GROUPS, SEMESTERS } from "@/lib/constants";
+import { DevViewButton } from "@/dev-view/header-button";
 
 // Public page for signed-out visitors. Every picture is the real app; the
 // small step illustrations are drawn from the same constants the app uses.
@@ -35,6 +36,7 @@ export function Landing() {
         <Link href="/" className="mr-auto flex min-h-11 items-center rounded-md">
           <Logo />
         </Link>
+        <DevViewButton />
         <ThemeToggle />
         <Link href="/login" className="hover:bg-muted inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap">
           Sign in
