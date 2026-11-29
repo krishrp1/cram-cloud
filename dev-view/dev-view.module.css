@@ -298,28 +298,6 @@
   color: var(--dv-muted);
 }
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
-}
-.stats > div {
-  min-width: 120px;
-  padding: 10px 14px;
-  border: 1px solid var(--dv-border);
-  border-radius: var(--dv-radius);
-  background: var(--dv-surface);
-}
-.stats dt {
-  color: var(--dv-muted);
-  font-size: 12px;
-}
-.stats dd {
-  margin: 2px 0 0;
-  font-size: 18px;
-  font-weight: 650;
-}
 
 .defs {
   display: grid;
