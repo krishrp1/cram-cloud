@@ -17,6 +17,9 @@ function pdfToDict(pdf: Pdf & { uploader: User }) {
 
 export type PdfListItem = ReturnType<typeof pdfToDict>;
 
+// Natural order, so "Unit 2" comes before "Unit 10" and each subject's notes sit together.
+const byTitle = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
 // Notes are open-browse: any authenticated user (student or admin) can list
 // and view any branch/semester's notes — access is scoped by the picker UI
 // navigating into a branch+semester, not by the viewer's own profile.
@@ -24,9 +27,8 @@ export async function listPdfsForBranchSemester(branch: string, semester: string
   const pdfs = await db.pdf.findMany({
     where: { branch, semester },
     include: { uploader: true },
-    orderBy: { uploadDate: "desc" },
   });
-  return pdfs.map(pdfToDict);
+  return pdfs.sort((a, b) => byTitle.compare(a.title, b.title)).map(pdfToDict);
 }
 
 // Note count per branch, for the dashboard's branch cards. Branches with no
