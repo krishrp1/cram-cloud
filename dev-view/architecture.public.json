@@ -1,0 +1,1886 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": {
+  "name": "Cram Cloud",
+  "summary": "Semester notes and a per-semester forum for BMSCE students. Students sign up with a college email, read PDF notes by branch and semester, comment on them and post in their semester's forum. Admins upload and remove notes, moderate posts and manage accounts.",
+  "pattern": {
+   "text": "Server-rendered Next.js 16 App Router monolith. Pages are React Server Components; every write is a Server Action. Two Route Handlers cover file serving and a scheduled cleanup. No separate backend and no client-side data store.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/(app)/layout.tsx",
+     "symbol": "AppLayout"
+    },
+    {
+     "path": "lib/actions/pdf.ts",
+     "symbol": "startPdfUploadAction"
+    },
+    {
+     "path": "app/api/pdf/[id]/file/route.ts",
+     "symbol": "GET"
+    }
+   ]
+  },
+  "deploy": {
+   "text": "Vercel serverless functions pinned to the Mumbai region (bom1), next to the Supabase Postgres database and Storage bucket in ap-south-1. A daily Vercel Cron job calls the cleanup route.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "vercel.json"
+    }
+   ]
+  }
+ },
+ "entryPoints": [
+  {
+   "name": "Root layout",
+   "detail": "Loads fonts and the theme provider for every route.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/layout.tsx",
+     "symbol": "RootLayout"
+    }
+   ]
+  },
+  {
+   "name": "Proxy (optimistic redirect)",
+   "detail": "Runs before matched requests. Sends visitors without a session cookie away from /dashboard, /forum and /admin, and signed-in visitors away from /login and /register. Checks cookie presence only; it is not the authorization boundary.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "proxy.ts",
+     "symbol": "proxy"
+    }
+   ]
+  },
+  {
+   "name": "Signed-in app shell",
+   "detail": "Layout for every page in the (app) group. Calls requireUser(), which is the real authentication gate, then renders the navbar.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/(app)/layout.tsx",
+     "symbol": "AppLayout"
+    },
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "requireUser"
+    }
+   ]
+  },
+  {
+   "name": "Public landing page",
+   "detail": "The / route shows the landing page to signed-out visitors.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/page.tsx",
+     "symbol": "Home"
+    },
+    {
+     "path": "components/landing/landing.tsx",
+     "symbol": "Landing"
+    }
+   ]
+  },
+  {
+   "name": "Scheduled cleanup",
+   "detail": "Vercel Cron calls GET /api/cron/prune-rate-limits once a day at 03:00 UTC.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "vercel.json"
+    },
+    {
+     "path": "app/api/cron/prune-rate-limits/route.ts",
+     "symbol": "GET"
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "path": "app",
+   "responsibility": "Routes and layouts (App Router), the two Route Handlers",
+   "evidence": "verified"
+  },
+  {
+   "path": "components",
+   "responsibility": "UI grouped by area: admin, auth, dashboard, forum, landing, layout, and ui primitives",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/actions",
+   "responsibility": "Server Actions — every write in the app",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/data",
+   "responsibility": "Read queries used by Server Components",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/auth",
+   "responsibility": "Permission table and the data-access layer that resolves the current user",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/validations",
+   "responsibility": "Zod schemas for every form",
+   "evidence": "verified"
+  },
+  {
+   "path": "prisma",
+   "responsibility": "Prisma schema and SQL migrations",
+   "evidence": "verified"
+  }
+ ],
+ "stack": [
+  {
+   "layer": "Framework and language",
+   "items": [
+    {
+     "name": "Next.js (App Router)",
+     "package": "next",
+     "role": "Routing, Server Components, Server Actions, Route Handlers",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "next.config.ts"
+      }
+     ]
+    },
+    {
+     "name": "React",
+     "package": "react",
+     "role": "UI; client components use useActionState for forms",
+     "evidence": "verified"
+    },
+    {
+     "name": "TypeScript",
+     "package": "typescript",
+     "role": "Language, type-checked in CI",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "tsconfig.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Data",
+   "items": [
+    {
+     "name": "Prisma ORM with the pg driver adapter",
+     "package": "@prisma/adapter-pg",
+     "role": "Typed queries and migrations against Postgres",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/prisma.ts",
+       "symbol": "createPrismaClient"
+      }
+     ]
+    },
+    {
+     "name": "Supabase Postgres",
+     "role": "Primary database, reached through Supabase's transaction pooler",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "prisma/schema.prisma"
+      }
+     ]
+    },
+    {
+     "name": "Supabase Storage",
+     "package": "@supabase/supabase-js",
+     "role": "Private PDF bucket; server uses the service-role key",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/storage.ts",
+       "symbol": "createPdfUploadUrl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Auth and security",
+   "items": [
+    {
+     "name": "jose",
+     "package": "jose",
+     "role": "Signs and verifies the HS256 session JWT",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/session.ts",
+       "symbol": "createSession"
+      }
+     ]
+    },
+    {
+     "name": "bcryptjs",
+     "package": "bcryptjs",
+     "role": "Password hashing, cost 12",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "registerAction"
+      }
+     ]
+    },
+    {
+     "name": "Zod",
+     "package": "zod",
+     "role": "Input validation for every form",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/validations/auth.ts",
+       "symbol": "registerSchema"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "UI",
+   "items": [
+    {
+     "name": "Tailwind CSS v4",
+     "package": "tailwindcss",
+     "role": "Styling with CSS-variable design tokens",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/globals.css"
+      }
+     ]
+    },
+    {
+     "name": "Base UI + shadcn components",
+     "package": "@base-ui/react",
+     "role": "Accessible primitives (tabs, select, buttons)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/ui/tabs.tsx"
+      }
+     ]
+    },
+    {
+     "name": "lucide-react",
+     "package": "lucide-react",
+     "role": "Icons",
+     "evidence": "verified"
+    },
+    {
+     "name": "next-themes",
+     "package": "next-themes",
+     "role": "Light/dark theme",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/theme-provider.tsx",
+       "symbol": "ThemeProvider"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Tooling",
+   "items": [
+    {
+     "name": "Vitest",
+     "package": "vitest",
+     "role": "Unit tests (permissions, actions, rate limiter, parsing)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "vitest.config.ts"
+      }
+     ]
+    },
+    {
+     "name": "ESLint",
+     "package": "eslint",
+     "role": "Linting",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "eslint.config.mjs"
+      }
+     ]
+    },
+    {
+     "name": "GitHub Actions",
+     "role": "CI: typecheck, lint, test, build on push and pull request",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": ".github/workflows/ci.yml"
+      }
+     ]
+    },
+    {
+     "name": "Monitoring",
+     "role": "No monitoring or error-tracking service is configured; errors go to console.error (function logs).",
+     "evidence": "not_found"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Re-read the user on every request",
+   "detail": "The session JWT holds only the user id. getCurrentUser() loads the user row each request (memoised per request with React cache).",
+   "tradeoff": "One extra query per request, in exchange for role changes and account deletions taking effect immediately without a revocation list.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "getCurrentUser"
+    }
+   ]
+  },
+  {
+   "title": "One permission table",
+   "detail": "Roles map to permissions in one place; pages and actions ask can() or requirePermission() instead of comparing role strings.",
+   "tradeoff": "Only two roles today, so the table is small; adding a role means editing one file.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/permissions.ts",
+     "symbol": "can"
+    },
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "requirePermission"
+    }
+   ]
+  },
+  {
+   "title": "Uploads go straight to Storage",
+   "detail": "The browser PUTs the PDF to a one-off signed URL; the server only signs, then verifies the stored object's first bytes and size.",
+   "tradeoff": "Avoids Vercel's 4.5 MB request-body cap so 50 MB PDFs work, at the cost of a two-step flow and possible orphan objects when an upload is abandoned.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/pdf.ts",
+     "symbol": "finishPdfUploadAction"
+    },
+    {
+     "path": "components/admin/upload-form.tsx",
+     "symbol": "putFile"
+    }
+   ]
+  },
+  {
+   "title": "Rate limiting in Postgres",
+   "detail": "A sliding-window limiter counts rows in rate_limit_hits inside a Serializable transaction and fails closed.",
+   "tradeoff": "No extra service (Redis) to run; each limited action costs a transaction, and old rows need the daily cleanup job.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "checkRateLimit"
+    }
+   ]
+  },
+  {
+   "title": "Row-level security as a backstop",
+   "detail": "RLS is enabled and forced on every app table with no policies, and the app role bypasses it.",
+   "tradeoff": "Supabase's public Data API can read nothing even if a grant is added by mistake; the app itself is unaffected.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "prisma/migrations/20260729190000_enable_rls_and_app_role_bypass/migration.sql"
+    }
+   ]
+  }
+ ],
+ "hld": {
+  "boundaries": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "description": "Untrusted. Holds only the httpOnly session cookie and UI state.",
+    "evidence": "verified"
+   },
+   {
+    "id": "vercel",
+    "label": "Vercel (bom1)",
+    "description": "Trusted server code: proxy, Server Components, Server Actions, Route Handlers. Holds the service-role key and database credentials.",
+    "evidence": "verified"
+   },
+   {
+    "id": "supabase",
+    "label": "Supabase (ap-south-1)",
+    "description": "Postgres with RLS backstop, and a private Storage bucket reachable only through signed URLs.",
+    "evidence": "verified"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 90,
+    "y": 270,
+    "responsibility": "Renders server HTML, runs client components (forms, upload progress, theme toggle), submits Server Actions, uploads files to signed URLs.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "components/admin/upload-form.tsx",
+      "symbol": "UploadForm"
+     },
+     {
+      "path": "components/auth/login-form.tsx",
+      "symbol": "LoginForm"
+     }
+    ]
+   },
+   {
+    "id": "proxy",
+    "label": "proxy.ts",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 90,
+    "responsibility": "Cookie-presence redirects before a page renders. Optimistic only.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "proxy.ts",
+      "symbol": "proxy"
+     }
+    ]
+   },
+   {
+    "id": "pages",
+    "label": "Server Components",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 210,
+    "responsibility": "App Router pages and layouts. Read data through lib/data and gate access through the DAL.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/(app)/dashboard/page.tsx",
+      "symbol": "DashboardPage"
+     },
+     {
+      "path": "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+      "symbol": "BranchSemesterLayout"
+     }
+    ]
+   },
+   {
+    "id": "actions",
+    "label": "Server Actions",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 340,
+    "responsibility": "Every mutation: auth, comments, forum, uploads, user management. Validate, authorize, rate-limit, write, revalidate.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/actions/forum.ts",
+      "symbol": "createThreadAction"
+     },
+     {
+      "path": "lib/actions/users.ts",
+      "symbol": "setUserRoleAction"
+     }
+    ]
+   },
+   {
+    "id": "fileRoute",
+    "label": "GET /api/pdf/[id]/file",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 470,
+    "responsibility": "Checks the session, then redirects to a 60-second signed Storage URL.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/pdf/[id]/file/route.ts",
+      "symbol": "GET"
+     }
+    ]
+   },
+   {
+    "id": "dal",
+    "label": "Auth DAL + permissions",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 150,
+    "responsibility": "Verifies the session cookie, loads the user, answers can(permission) and canModify(owner).",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/auth/dal.ts",
+      "symbol": "requirePermission"
+     },
+     {
+      "path": "lib/auth/permissions.ts",
+      "symbol": "canModify"
+     }
+    ]
+   },
+   {
+    "id": "ratelimit",
+    "label": "Rate limiter",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 300,
+    "responsibility": "Sliding window per key in a Serializable transaction; fails closed.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/rate-limit.ts",
+      "symbol": "checkRateLimit"
+     }
+    ]
+   },
+   {
+    "id": "cron",
+    "label": "Daily cleanup",
+    "kind": "job",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 450,
+    "responsibility": "Vercel Cron → bearer-checked route → deletes rate-limit rows older than an hour.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/cron/prune-rate-limits/route.ts",
+      "symbol": "GET"
+     },
+     {
+      "path": "lib/rate-limit.ts",
+      "symbol": "pruneRateLimitHits"
+     }
+    ]
+   },
+   {
+    "id": "db",
+    "label": "Postgres (Prisma)",
+    "kind": "store",
+    "boundary": "supabase",
+    "x": 810,
+    "y": 250,
+    "responsibility": "Users, notes, comments, forum, rate-limit hits, admin audit log. RLS forced with no policies.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "prisma/schema.prisma"
+     },
+     {
+      "path": "lib/prisma.ts",
+      "symbol": "db"
+     }
+    ]
+   },
+   {
+    "id": "storage",
+    "label": "Storage bucket",
+    "kind": "store",
+    "boundary": "supabase",
+    "x": 810,
+    "y": 430,
+    "responsibility": "Private PDF-only bucket with a 50 MB limit. Accessed only through signed URLs and the server's service-role client.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/storage.ts",
+      "symbol": "getSignedPdfUrl"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "browser",
+    "to": "proxy",
+    "label": "every navigation (cookie presence)",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "proxy",
+    "to": "pages",
+    "label": "pass or redirect",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "browser",
+    "to": "actions",
+    "label": "form submits (Server Actions, POST)",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "browser",
+    "to": "fileRoute",
+    "label": "open a note (iframe / Open PDF)",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "browser",
+    "to": "storage",
+    "label": "upload and read via signed URLs",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "pages",
+    "to": "dal",
+    "label": "requireUser / requirePermission",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "actions",
+    "to": "dal",
+    "label": "requireUser / requirePermission",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "fileRoute",
+    "to": "dal",
+    "label": "getCurrentUser",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "actions",
+    "to": "ratelimit",
+    "label": "checkRateLimit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "dal",
+    "to": "db",
+    "label": "load user row",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "pages",
+    "to": "db",
+    "label": "lib/data queries",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "actions",
+    "to": "db",
+    "label": "writes (some in transactions)",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "ratelimit",
+    "to": "db",
+    "label": "count + insert hit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "actions",
+    "to": "storage",
+    "label": "sign upload, inspect, delete",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "fileRoute",
+    "to": "storage",
+    "label": "sign read URL → 302",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "cron",
+    "to": "db",
+    "label": "delete old rate-limit rows",
+    "relation": "direct",
+    "evidence": "verified"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "id": "sign-in",
+   "title": "Sign in",
+   "summary": "A student or admin signs in with email and password and lands on the notes dashboard.",
+   "steps": [
+    {
+     "title": "Submit the form",
+     "node": "browser",
+     "detail": "LoginForm posts email and password through useActionState.",
+     "request": "FormData { email, password }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/auth/login-form.tsx",
+       "symbol": "LoginForm"
+      }
+     ]
+    },
+    {
+     "title": "Rate limit by IP",
+     "node": "ratelimit",
+     "detail": "Key login:<ip>, 10 attempts per minute.",
+     "failure": "Returns \"Too many requests\" without checking the password.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "loginAction"
+      },
+      {
+       "path": "lib/rate-limit.ts",
+       "symbol": "checkRateLimit"
+      }
+     ]
+    },
+    {
+     "title": "Validate input",
+     "node": "actions",
+     "detail": "loginSchema trims and lower-cases the email.",
+     "validation": "Both fields required.",
+     "failure": "Error message; the typed email is kept.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/validations/auth.ts",
+       "symbol": "loginSchema"
+      }
+     ]
+    },
+    {
+     "title": "Check the password",
+     "node": "db",
+     "detail": "Looks up the user, then always runs bcrypt — against a fixed dummy hash when the email is unknown — so response time doesn't reveal which emails exist.",
+     "failure": "Same message for unknown email and wrong password.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "DUMMY_HASH"
+      }
+     ]
+    },
+    {
+     "title": "Create the session",
+     "node": "actions",
+     "detail": "Signs a 24-hour HS256 JWT holding only the user id and sets it as an httpOnly, SameSite=Lax cookie (Secure in production).",
+     "state": "Cookie \"session\" set",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/session.ts",
+       "symbol": "createSession"
+      }
+     ]
+    },
+    {
+     "title": "Enter the app",
+     "node": "pages",
+     "detail": "Redirect to /dashboard; the (app) layout calls requireUser(), which verifies the JWT and re-reads the user.",
+     "auth": "requireUser",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/(app)/layout.tsx",
+       "symbol": "AppLayout"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "register",
+   "title": "Register",
+   "summary": "A student creates an account with a BMSCE college email.",
+   "steps": [
+    {
+     "title": "Submit the form",
+     "node": "browser",
+     "detail": "RegisterForm posts email, password and semester.",
+     "request": "FormData { email, password, semester }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/auth/register-form.tsx",
+       "symbol": "RegisterForm"
+      }
+     ]
+    },
+    {
+     "title": "Rate limit by IP",
+     "node": "ratelimit",
+     "detail": "Key register:<ip>, 10 per hour.",
+     "failure": "\"Too many requests\".",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "registerAction"
+      }
+     ]
+    },
+    {
+     "title": "Validate",
+     "node": "actions",
+     "detail": "registerSchema: college email pattern, password 8–72 bytes (bcrypt's limit), semester from the fixed list.",
+     "failure": "First validation message; email and semester kept.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/validations/auth.ts",
+       "symbol": "registerSchema"
+      }
+     ]
+    },
+    {
+     "title": "Create the user",
+     "node": "db",
+     "detail": "Rejects an existing email, hashes with bcrypt cost 12, inserts with role student. A unique-constraint race (P2002) gets the same friendly message.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "registerAction"
+      }
+     ]
+    },
+    {
+     "title": "Back to sign-in",
+     "node": "browser",
+     "detail": "Redirect to /login?registered=1; no session is created at registration.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/auth.ts",
+       "symbol": "registerAction"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-note",
+   "title": "Find and read a note",
+   "summary": "A signed-in user picks a branch and semester, then opens a PDF.",
+   "steps": [
+    {
+     "title": "Pick a branch",
+     "node": "pages",
+     "detail": "The dashboard lists departments with note counts per branch.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/(app)/dashboard/page.tsx",
+       "symbol": "DashboardPage"
+      },
+      {
+       "path": "lib/data/pdfs.ts",
+       "symbol": "countPdfsByBranch"
+      }
+     ]
+    },
+    {
+     "title": "Load the semester's notes",
+     "node": "db",
+     "detail": "The semester layout loads every note for the branch and semester, sorted by title in natural order, into the sidebar.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/(app)/dashboard/[branch]/[semester]/layout.tsx",
+       "symbol": "BranchSemesterLayout"
+      },
+      {
+       "path": "lib/data/pdfs.ts",
+       "symbol": "listPdfsForBranchSemester"
+      }
+     ]
+    },
+    {
+     "title": "Open a note",
+     "node": "pages",
+     "detail": "The note page loads the note and its comments, and embeds the file route in an iframe.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/(app)/dashboard/[branch]/[semester]/[id]/page.tsx",
+       "symbol": "PdfDetailPage"
+      }
+     ]
+    },
+    {
+     "title": "Serve the file",
+     "node": "fileRoute",
+     "detail": "Checks the session, looks up the note, redirects (302) to a signed Storage URL valid for 60 seconds.",
+     "response": "302 Location: signed URL",
+     "failure": "401 when signed out; 404 when the note or object is missing.",
+     "auth": "getCurrentUser",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/pdf/[id]/file/route.ts",
+       "symbol": "GET"
+      },
+      {
+       "path": "lib/storage.ts",
+       "symbol": "getSignedPdfUrl"
+      }
+     ]
+    },
+    {
+     "title": "Browser loads the PDF",
+     "node": "storage",
+     "detail": "The browser follows the redirect and fetches the PDF straight from Storage; CSP frame-src allows only the Supabase origin.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "next.config.ts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "upload-note",
+   "title": "Upload a note (admin)",
+   "summary": "An admin uploads a PDF of up to 50 MB directly to Storage, then the server verifies and records it.",
+   "steps": [
+    {
+     "title": "Choose file and details",
+     "node": "browser",
+     "detail": "UploadForm collects title, branch, semester and the file.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/upload-form.tsx",
+       "symbol": "UploadForm"
+      }
+     ]
+    },
+    {
+     "title": "Start: sign an upload URL",
+     "node": "actions",
+     "detail": "Requires notes.upload, rate-limits 20 per hour per admin, validates fields, .pdf name and size ≤ 50 MB, then signs a one-off upload URL for a new random key.",
+     "auth": "requirePermission(\"notes.upload\")",
+     "validation": "uploadPdfSchema, extension, size",
+     "response": "{ status: \"ready\", key, uploadUrl }",
+     "failure": "Error state with a message; nothing stored.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/pdf.ts",
+       "symbol": "startPdfUploadAction"
+      },
+      {
+       "path": "lib/storage.ts",
+       "symbol": "createPdfUploadUrl"
+      }
+     ]
+    },
+    {
+     "title": "PUT the file",
+     "node": "storage",
+     "detail": "The browser uploads the file with XHR to the signed URL and shows progress. Bytes never pass through Vercel.",
+     "failure": "Upload error shown; the admin can retry.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/upload-form.tsx",
+       "symbol": "putFile"
+      }
+     ]
+    },
+    {
+     "title": "Finish: verify the object",
+     "node": "actions",
+     "detail": "Checks the key format and that it wasn't already recorded, reads the object's first 5 bytes and size, and deletes it if it isn't %PDF- or is over 50 MB.",
+     "validation": "KEY_RE, magic bytes, size",
+     "failure": "\"That file isn't a valid PDF\" and the object is removed.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/pdf.ts",
+       "symbol": "finishPdfUploadAction"
+      },
+      {
+       "path": "lib/storage.ts",
+       "symbol": "inspectPdf"
+      }
+     ]
+    },
+    {
+     "title": "Record and refresh",
+     "node": "db",
+     "detail": "Creates the note row, sets file_url to /api/pdf/<id>/file, writes an audit entry and revalidates the admin and semester pages.",
+     "state": "New row in pdfs; admin_actions entry",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/pdf.ts",
+       "symbol": "finishPdfUploadAction"
+      },
+      {
+       "path": "lib/audit.ts",
+       "symbol": "logAdminAction"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-note",
+   "title": "Delete a note (admin)",
+   "summary": "Removes the note, its comments and its file without leaving a listed note with no file.",
+   "steps": [
+    {
+     "title": "Confirm in the admin table",
+     "node": "browser",
+     "detail": "The delete button asks for confirmation naming the note.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/pdf-table.tsx",
+       "symbol": "PdfTable"
+      }
+     ]
+    },
+    {
+     "title": "Delete rows first",
+     "node": "db",
+     "detail": "Requires notes.delete; deletes comments and the note in one transaction.",
+     "auth": "requirePermission(\"notes.delete\")",
+     "failure": "\"Already deleted\" if the row is gone (P2025).",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/pdf.ts",
+       "symbol": "deletePdfAction"
+      }
+     ]
+    },
+    {
+     "title": "Then delete the file",
+     "node": "storage",
+     "detail": "Removes the stored object after the rows are gone, so a storage failure can only leave an unlisted orphan file.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/storage.ts",
+       "symbol": "deletePdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forum-post",
+   "title": "Start a thread and reply",
+   "summary": "Students post in their own semester's forum; admins can see every semester.",
+   "steps": [
+    {
+     "title": "Create a thread",
+     "node": "actions",
+     "detail": "Requires a session, rate-limits 10 threads per hour per user, validates title and content, stores the thread under the author's semester.",
+     "auth": "requireUser",
+     "validation": "createThreadSchema",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/forum.ts",
+       "symbol": "createThreadAction"
+      }
+     ]
+    },
+    {
+     "title": "Scope by semester",
+     "node": "dal",
+     "detail": "Thread reads and replies check canAccessSemester: the author's semester, or content.moderate for admins.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/auth/dal.ts",
+       "symbol": "canAccessSemester"
+      },
+      {
+       "path": "lib/data/forum.ts",
+       "symbol": "getThreadForUser"
+      }
+     ]
+    },
+    {
+     "title": "Reply",
+     "node": "actions",
+     "detail": "Rate-limits 30 replies per minute per user, validates content, inserts and revalidates the thread page.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/forum.ts",
+       "symbol": "postReplyAction"
+      }
+     ]
+    },
+    {
+     "title": "Edit or delete",
+     "node": "actions",
+     "detail": "Only the author can edit a reply. Authors or moderators (canModify) can delete threads and replies.",
+     "failure": "\"Not allowed\" for anyone else.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/forum.ts",
+       "symbol": "deleteReplyAction"
+      },
+      {
+       "path": "lib/auth/permissions.ts",
+       "symbol": "canModify"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manage-users",
+   "title": "Change a role or delete a user (admin)",
+   "summary": "Admins promote/demote and delete accounts; they can never change or delete themselves, so one admin always remains.",
+   "steps": [
+    {
+     "title": "Change role",
+     "node": "actions",
+     "detail": "Requires users.manage, rejects the admin's own account, updates the role and writes an audit entry. Takes effect on the user's next request because the DAL re-reads the user.",
+     "auth": "requirePermission(\"users.manage\")",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/users.ts",
+       "symbol": "setUserRoleAction"
+      }
+     ]
+    },
+    {
+     "title": "Delete user",
+     "node": "db",
+     "detail": "Refuses users who uploaded notes or the admin themself; otherwise deletes their comments, replies and threads and the account in one transaction.",
+     "failure": "Message explaining why the delete was refused.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/users.ts",
+       "symbol": "deleteUserAction"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleanup",
+   "title": "Daily rate-limit cleanup",
+   "summary": "Keeps the rate-limit table small.",
+   "steps": [
+    {
+     "title": "Cron calls the route",
+     "node": "cron",
+     "detail": "Vercel Cron sends GET with a bearer token equal to CRON_SECRET.",
+     "auth": "Authorization: Bearer <CRON_SECRET>",
+     "failure": "500 when CRON_SECRET is unset; 401 for any other caller.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/cron/prune-rate-limits/route.ts",
+       "symbol": "GET"
+      }
+     ]
+    },
+    {
+     "title": "Delete old rows",
+     "node": "db",
+     "detail": "Deletes rate_limit_hits older than one hour and returns the count.",
+     "response": "{ deleted: number }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/rate-limit.ts",
+       "symbol": "pruneRateLimitHits"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "id": "registerAction",
+   "kind": "server-action",
+   "name": "registerAction",
+   "auth": "Public; rate limit register:<ip> 10/h",
+   "request": "FormData { email, password, semester }",
+   "validation": "registerSchema (college email, 8–72-byte password, known semester)",
+   "response": "ActionState error, or redirect to /login?registered=1",
+   "sideEffects": "Inserts a users row (role student)",
+   "errors": "Validation message; duplicate email message",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/auth.ts",
+     "symbol": "registerAction"
+    }
+   ],
+   "flows": [
+    "register"
+   ]
+  },
+  {
+   "id": "loginAction",
+   "kind": "server-action",
+   "name": "loginAction",
+   "auth": "Public; rate limit login:<ip> 10/min",
+   "request": "FormData { email, password }",
+   "validation": "loginSchema",
+   "response": "ActionState error, or session cookie + redirect to /dashboard",
+   "sideEffects": "Sets the session cookie",
+   "errors": "One message for unknown email and wrong password",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/auth.ts",
+     "symbol": "loginAction"
+    }
+   ],
+   "flows": [
+    "sign-in"
+   ]
+  },
+  {
+   "id": "logoutAction",
+   "kind": "server-action",
+   "name": "logoutAction",
+   "auth": "Any caller",
+   "request": "none",
+   "response": "Deletes the cookie, redirect to /login",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/auth.ts",
+     "symbol": "logoutAction"
+    }
+   ]
+  },
+  {
+   "id": "postCommentAction",
+   "kind": "server-action",
+   "name": "postCommentAction",
+   "auth": "Signed in; rate limit comment:<userId> 30/min",
+   "request": "pdfId (bound) + FormData { text }",
+   "validation": "comment schema",
+   "response": "ActionState",
+   "sideEffects": "Inserts a comment; revalidates the note page",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/comments.ts",
+     "symbol": "postCommentAction"
+    }
+   ]
+  },
+  {
+   "id": "deleteCommentAction",
+   "kind": "server-action",
+   "name": "deleteCommentAction",
+   "auth": "Author or content.moderate (canModify)",
+   "request": "comment id",
+   "response": "ActionState",
+   "sideEffects": "Deletes the comment; revalidates the note page",
+   "errors": "Not allowed / not found",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/comments.ts",
+     "symbol": "deleteCommentAction"
+    }
+   ]
+  },
+  {
+   "id": "createThreadAction",
+   "kind": "server-action",
+   "name": "createThreadAction",
+   "auth": "Signed in; rate limit thread:<userId> 10/h",
+   "request": "FormData { title, content }",
+   "validation": "createThreadSchema",
+   "response": "Redirect to the new thread",
+   "sideEffects": "Inserts a thread in the author's semester",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/forum.ts",
+     "symbol": "createThreadAction"
+    }
+   ],
+   "flows": [
+    "forum-post"
+   ]
+  },
+  {
+   "id": "deleteThreadAction",
+   "kind": "server-action",
+   "name": "deleteThreadAction",
+   "auth": "Author or moderator, within an accessible semester",
+   "request": "thread id",
+   "response": "ActionState",
+   "sideEffects": "Deletes the thread (replies cascade)",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/forum.ts",
+     "symbol": "deleteThreadAction"
+    }
+   ],
+   "flows": [
+    "forum-post"
+   ]
+  },
+  {
+   "id": "postReplyAction",
+   "kind": "server-action",
+   "name": "postReplyAction",
+   "auth": "Signed in, semester access; rate limit reply:<userId> 30/min",
+   "request": "thread id (bound) + FormData { content }",
+   "validation": "replyContentSchema",
+   "response": "ActionState",
+   "sideEffects": "Inserts a reply",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/forum.ts",
+     "symbol": "postReplyAction"
+    }
+   ],
+   "flows": [
+    "forum-post"
+   ]
+  },
+  {
+   "id": "editReplyAction",
+   "kind": "server-action",
+   "name": "editReplyAction",
+   "auth": "Reply author (no rate limit)",
+   "request": "reply id (bound) + FormData { content }",
+   "validation": "replyContentSchema",
+   "response": "ActionState",
+   "sideEffects": "Updates the reply",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/forum.ts",
+     "symbol": "editReplyAction"
+    }
+   ],
+   "flows": [
+    "forum-post"
+   ]
+  },
+  {
+   "id": "deleteReplyAction",
+   "kind": "server-action",
+   "name": "deleteReplyAction",
+   "auth": "Author or moderator",
+   "request": "reply id",
+   "response": "ActionState",
+   "sideEffects": "Deletes the reply",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/forum.ts",
+     "symbol": "deleteReplyAction"
+    }
+   ],
+   "flows": [
+    "forum-post"
+   ]
+  },
+  {
+   "id": "startPdfUploadAction",
+   "kind": "server-action",
+   "name": "startPdfUploadAction",
+   "auth": "notes.upload; rate limit upload:<adminId> 20/h",
+   "request": "{ title, branch, semester }, { name, size }",
+   "validation": "uploadPdfSchema, .pdf extension, 0 < size ≤ 50 MB",
+   "response": "{ status: \"ready\", key, uploadUrl } | { status: \"error\", message }",
+   "sideEffects": "None until the browser uploads",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/pdf.ts",
+     "symbol": "startPdfUploadAction"
+    }
+   ],
+   "flows": [
+    "upload-note"
+   ]
+  },
+  {
+   "id": "finishPdfUploadAction",
+   "kind": "server-action",
+   "name": "finishPdfUploadAction",
+   "auth": "notes.upload",
+   "request": "key, { title, branch, semester }",
+   "validation": "KEY_RE, uploadPdfSchema, %PDF- magic bytes, size",
+   "response": "ActionState",
+   "sideEffects": "Inserts the note row, audit entry, revalidates pages; deletes a rejected object",
+   "errors": "Upload not found, already uploaded, invalid PDF, too large",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/pdf.ts",
+     "symbol": "finishPdfUploadAction"
+    }
+   ],
+   "flows": [
+    "upload-note"
+   ]
+  },
+  {
+   "id": "deletePdfAction",
+   "kind": "server-action",
+   "name": "deletePdfAction",
+   "auth": "notes.delete",
+   "request": "note id",
+   "response": "ActionState",
+   "sideEffects": "Transaction deleting comments + note, then the stored file; audit entry",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/pdf.ts",
+     "symbol": "deletePdfAction"
+    }
+   ],
+   "flows": [
+    "delete-note"
+   ]
+  },
+  {
+   "id": "deleteUserAction",
+   "kind": "server-action",
+   "name": "deleteUserAction",
+   "auth": "users.manage; not self",
+   "request": "user id",
+   "response": "ActionState",
+   "sideEffects": "Transaction deleting the user's posts and account; audit entry",
+   "errors": "Refused when the user uploaded notes",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/users.ts",
+     "symbol": "deleteUserAction"
+    }
+   ],
+   "flows": [
+    "manage-users"
+   ]
+  },
+  {
+   "id": "setUserRoleAction",
+   "kind": "server-action",
+   "name": "setUserRoleAction",
+   "auth": "users.manage; not self",
+   "request": "user id, role",
+   "validation": "Role must be one of ROLES",
+   "response": "ActionState",
+   "sideEffects": "Updates the role; audit entry",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/users.ts",
+     "symbol": "setUserRoleAction"
+    }
+   ],
+   "flows": [
+    "manage-users"
+   ]
+  },
+  {
+   "id": "pdf-file",
+   "kind": "route-handler",
+   "name": "Serve a note's file",
+   "method": "GET",
+   "path": "/api/pdf/[id]/file",
+   "auth": "Session required (getCurrentUser)",
+   "request": "Path param id",
+   "response": "302 redirect to a 60-second signed Storage URL",
+   "statusCodes": [
+    {
+     "code": "302",
+     "meaning": "Signed URL"
+    },
+    {
+     "code": "401",
+     "meaning": "Not signed in"
+    },
+    {
+     "code": "404",
+     "meaning": "Note or object not found"
+    }
+   ],
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/pdf/[id]/file/route.ts",
+     "symbol": "GET"
+    }
+   ],
+   "flows": [
+    "read-note"
+   ]
+  },
+  {
+   "id": "cron-prune",
+   "kind": "route-handler",
+   "name": "Prune rate-limit rows",
+   "method": "GET",
+   "path": "/api/cron/prune-rate-limits",
+   "auth": "Bearer CRON_SECRET",
+   "request": "Authorization header",
+   "response": "{ deleted }",
+   "statusCodes": [
+    {
+     "code": "200",
+     "meaning": "Rows deleted"
+    },
+    {
+     "code": "401",
+     "meaning": "Wrong or missing token"
+    },
+    {
+     "code": "500",
+     "meaning": "CRON_SECRET not configured"
+    }
+   ],
+   "sideEffects": "Deletes rate_limit_hits older than an hour",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/cron/prune-rate-limits/route.ts",
+     "symbol": "GET"
+    }
+   ],
+   "flows": [
+    "cleanup"
+   ]
+  }
+ ],
+ "storage": [
+  {
+   "name": "Postgres via Prisma",
+   "kind": "Relational database",
+   "summary": "Seven tables (see the generated schema). Accessed only from server code through Prisma and a restricted app role; RLS is forced on every table with no policies.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "prisma/schema.prisma"
+    },
+    {
+     "path": "lib/prisma.ts",
+     "symbol": "createPrismaClient"
+    }
+   ],
+   "details": [
+    {
+     "label": "Pool",
+     "value": "pg adapter, max 3 connections per instance, via the transaction pooler"
+    },
+    {
+     "label": "Migrations",
+     "value": "prisma/migrations, applied with prisma migrate deploy"
+    }
+   ]
+  },
+  {
+   "name": "PDF bucket",
+   "kind": "Object storage",
+   "summary": "Private bucket restricted to application/pdf and 50 MB per object. Keys are <sanitised-name>_<unix>_<8 hex>.pdf.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/storage.ts",
+     "symbol": "MAX_PDF_BYTES"
+    },
+    {
+     "path": "prisma/migrations/20261129090000_harden_migrations_table_and_pdf_bucket/migration.sql"
+    }
+   ]
+  },
+  {
+   "name": "Session cookie",
+   "kind": "Browser cookie",
+   "summary": "\"session\": HS256 JWT { userId }, httpOnly, SameSite=Lax, Secure in production, 24-hour expiry. Not readable by page scripts.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/session.ts",
+     "symbol": "createSession"
+    }
+   ]
+  },
+  {
+   "name": "Theme preference",
+   "kind": "localStorage (next-themes)",
+   "summary": "next-themes stores the chosen theme in the browser. The app itself writes no other browser storage keys.",
+   "evidence": "inferred",
+   "sourceRefs": [
+    {
+     "path": "components/theme-provider.tsx",
+     "symbol": "ThemeProvider"
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "name": "Auth DAL",
+   "kind": "server library",
+   "responsibility": "getCurrentUser (cached per request), requireUser, requirePermission, canAccessSemester.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "getCurrentUser"
+    }
+   ],
+   "dependsOn": [
+    "Session",
+    "Permission table",
+    "Prisma client"
+   ]
+  },
+  {
+   "name": "Permission table",
+   "kind": "pure module",
+   "responsibility": "Roles → permissions; can() and canModify(). Unit-tested.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/permissions.ts",
+     "symbol": "can"
+    }
+   ]
+  },
+  {
+   "name": "Session",
+   "kind": "server library",
+   "responsibility": "Create, read and delete the signed session cookie.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/session.ts",
+     "symbol": "getSessionPayload"
+    }
+   ]
+  },
+  {
+   "name": "Storage",
+   "kind": "server library",
+   "responsibility": "Service-role Supabase client: sign upload/read URLs, inspect and delete objects.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/storage.ts",
+     "symbol": "inspectPdf"
+    }
+   ]
+  },
+  {
+   "name": "Rate limiter",
+   "kind": "server library",
+   "responsibility": "checkRateLimit and pruneRateLimitHits over rate_limit_hits.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "checkRateLimit"
+    }
+   ],
+   "dependsOn": [
+    "Prisma client"
+   ]
+  },
+  {
+   "name": "Audit log",
+   "kind": "server library",
+   "responsibility": "Fire-and-forget admin_actions writes for uploads, deletes and role changes.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/audit.ts",
+     "symbol": "logAdminAction"
+    }
+   ]
+  },
+  {
+   "name": "Prisma client",
+   "kind": "server library",
+   "responsibility": "Single PrismaClient with the pg adapter, reused across hot reloads in development.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/prisma.ts",
+     "symbol": "db"
+    }
+   ]
+  },
+  {
+   "name": "Notes sidebar",
+   "kind": "client component",
+   "responsibility": "Searchable list of a semester's notes; list and reader become separate screens on phones.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/dashboard/pdf-sidebar.tsx",
+     "symbol": "PdfSidebar"
+    }
+   ]
+  },
+  {
+   "name": "Upload form",
+   "kind": "client component",
+   "responsibility": "Runs the start → PUT → finish upload with a progress bar.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/admin/upload-form.tsx",
+     "symbol": "UploadForm"
+    }
+   ],
+   "dependsOn": [
+    "Storage"
+   ]
+  },
+  {
+   "name": "Admin tabs",
+   "kind": "client component",
+   "responsibility": "Upload, Notes and Users tabs with pagination.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/admin/admin-tabs.tsx",
+     "symbol": "AdminTabs"
+    }
+   ]
+  },
+  {
+   "name": "Comments",
+   "kind": "client component",
+   "responsibility": "Post and delete comments beside a note.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/dashboard/comment-section.tsx",
+     "symbol": "CommentSection"
+    }
+   ]
+  }
+ ],
+ "state": [
+  {
+   "name": "Current user",
+   "kind": "Server, per request",
+   "scope": "One request",
+   "persistence": "Loaded from the database each request; memoised with React cache()",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "getCurrentUser"
+    }
+   ]
+  },
+  {
+   "name": "Form state",
+   "kind": "React useActionState",
+   "scope": "One form",
+   "persistence": "Memory; ActionState carries status, message and typed-back fields",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/action-state.ts"
+    }
+   ]
+  },
+  {
+   "name": "Upload progress",
+   "kind": "React state",
+   "scope": "Upload form",
+   "persistence": "Memory",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/admin/upload-form.tsx",
+     "symbol": "UploadForm"
+    }
+   ]
+  },
+  {
+   "name": "Theme",
+   "kind": "next-themes",
+   "scope": "Browser",
+   "persistence": "localStorage (managed by next-themes)",
+   "evidence": "inferred",
+   "sourceRefs": [
+    {
+     "path": "components/layout/theme-toggle.tsx",
+     "symbol": "ThemeToggle"
+    }
+   ]
+  }
+ ],
+ "controls": [],
+ "findings": {
+  "existing": [],
+  "limitations": [],
+  "risks": [],
+  "improvements": []
+ },
+ "coverage": {
+  "inspected": [
+   "app/ (all routes, layouts, Route Handlers)",
+   "lib/ (actions, data, auth, validations, session, storage, rate limit, audit)",
+   "proxy.ts, next.config.ts, vercel.json",
+   "prisma/schema.prisma and migration names",
+   ".github/workflows/ci.yml",
+   "components/ (names and responsibilities of feature components)"
+  ],
+  "notInspected": [
+   "generated/ (Prisma client output)",
+   "components/ui primitives beyond their names",
+   "Contents of every SQL migration other than the RLS and bucket migrations",
+   "Runtime behaviour in production (no live traces)"
+  ]
+ }
+}
